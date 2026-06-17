@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">VDR portfolio icon</title>
+  <defs>
+    <linearGradient id="mark" x1="104" x2="408" y1="96" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.48" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#080B12"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="url(#mark)" stroke-width="20" opacity="0.9"/>
+  <text x="256" y="286" text-anchor="middle" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="134" font-weight="800" letter-spacing="-8">VD</text>
+  <circle cx="364" cy="158" r="22" fill="#34D399"/>
+</svg>
