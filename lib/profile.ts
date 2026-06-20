@@ -98,7 +98,7 @@ export const projects = [
       "Pydantic",
     ],
     links: [
-      { label: "View Code", href: "https://github.com/toji339" },
+      { label: "View Code", href: "https://github.com/Dharaneswara-Reddy/Churn_ML_System" },
       { label: "Live Demo", href: "#contact" },
     ],
   },
@@ -124,7 +124,7 @@ export const projects = [
       "Embeddings",
       "Multilingual NLP",
     ],
-    links: [{ label: "View Code", href: "https://github.com/toji339" }],
+    links: [{ label: "View Code", href: "https://github.com/Dharaneswara-Reddy/Multilingual_Recipe_Genarator" }],
   },
   {
     number: "03",
@@ -147,7 +147,7 @@ export const projects = [
       "Streamlit",
       "Batch Prediction",
     ],
-    links: [{ label: "View Code", href: "https://github.com/toji339" }],
+    links: [{ label: "View Code", href: "https://github.com/Dharaneswara-Reddy/End-to-End-Student-Data-Analysis-Project" }],
   },
   {
     number: "04",
@@ -169,6 +169,6 @@ export const projects = [
       "ETL",
       "Data Lake",
     ],
-    links: [{ label: "View Code", href: "https://github.com/toji339" }],
+    links: [{ label: "View Code", href: "https://github.com/Dharaneswara-Reddy/Design-and-Deployment-of-Big-Data-Analytics-Pipeline-on-Azure" }],
   },
 ];
