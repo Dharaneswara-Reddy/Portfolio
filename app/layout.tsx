@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteUrl } from "@/lib/site";
 
-const siteUrl = "https://venkat-portfolio.vercel.app";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
