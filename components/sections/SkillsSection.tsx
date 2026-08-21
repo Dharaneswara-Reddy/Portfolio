@@ -1,84 +1,122 @@
-import { Brain, Cloud, Database } from "lucide-react";
-import { skillGroups } from "@/lib/profile";
-import { DisplayCards } from "@/components/ui/display-cards";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+"use client";
+
+import { useEffect, useRef } from "react";
+import { chapters, skillGroups } from "@/lib/profile";
+import { Chapter, ChapterLabel } from "@/components/shared/Chapter";
+import { Reveal, RevealHeading } from "@/components/shared/Reveal";
+import { useJourney } from "@/components/space/JourneyProvider";
 import { cn } from "@/lib/utils";
 
 export function SkillsSection() {
+  const { highlight, openSkill, setOpenSkill, hovered } = useJourney();
+  const chapter = chapters[2];
+  const rowRefs = useRef(new Map<string, HTMLLIElement>());
+
+  // Selecting a planet in the star system brings its row into view.
+  useEffect(() => {
+    if (!openSkill) return;
+    const row = rowRefs.current.get(openSkill);
+    if (!row) return;
+
+    const timer = window.setTimeout(() => {
+      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, 420);
+
+    return () => window.clearTimeout(timer);
+  }, [openSkill]);
+
   return (
-    <section id="skills" className="bg-[#0f1420] px-4 py-24 light:bg-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          label="skills"
-          heading="What I Work With"
-          align="center"
+    <Chapter id={chapter.id} index={2}>
+      <div className="w-full max-w-[40rem]">
+        <ChapterLabel index={chapter.index} code={chapter.code} />
+
+        <RevealHeading
+          id={`${chapter.id}-heading`}
+          delay={0.08}
+          lines={[{ text: "What I Work With" }]}
+          className="mt-7 text-[clamp(2.2rem,5.6vw,4.2rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-slate-50"
         />
 
-        <FadeIn y={28}>
-          <DisplayCards
-            cards={[
-              {
-                icon: <Brain className="size-4" />,
-                title: "ML & Deep Learning",
-                description: "PyTorch · Scikit-Learn · Feature Engineering",
-                date: "Primary stack",
-                iconClassName: "text-blue-300",
-                titleClassName: "text-blue-300",
-                className: "rotate-[-6deg] hover:-translate-y-10",
-              },
-              {
-                icon: <Database className="size-4" />,
-                title: "LLM & RAG Systems",
-                description: "Vector DBs · LLM APIs · Embeddings · Agents",
-                date: "Growing expertise",
-                iconClassName: "text-indigo-300",
-                titleClassName: "text-indigo-300",
-                className:
-                  "translate-x-8 translate-y-10 rotate-[4deg] hover:-translate-y-8 sm:translate-x-16",
-              },
-              {
-                icon: <Cloud className="size-4" />,
-                title: "MLOps & Cloud",
-                description: "Docker · FastAPI · GCP · Azure · CI/CD",
-                date: "Production mindset",
-                iconClassName: "text-violet-300",
-                titleClassName: "text-violet-300",
-                className:
-                  "translate-x-14 translate-y-20 rotate-[10deg] hover:-translate-y-6 sm:translate-x-32",
-              },
-            ]}
-          />
-        </FadeIn>
+        <Reveal delay={0.18} y={18}>
+          <p className="mono mt-6 text-[0.62rem] uppercase tracking-[0.26em] text-slate-500">
+            Six bodies in orbit — select one here or in the star system
+          </p>
+        </Reveal>
 
-        <div className="mt-16 grid gap-5">
-          {skillGroups.map((group, groupIndex) => (
-            <FadeIn
-              key={group.label}
-              delay={groupIndex * 0.04}
-              y={18}
-              className="grid gap-4 rounded-2xl border border-slate-800 bg-[#080b12]/70 p-5 light:border-slate-200 light:bg-slate-50 md:grid-cols-[180px_1fr]"
-            >
-              <div className="mono text-sm font-medium text-blue-400">
-                {group.label}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill, skillIndex) => (
-                  <span
-                    key={skill}
+        <ul data-ui-panel className="mt-10 divide-y divide-slate-100/8">
+          {skillGroups.map((group, index) => {
+            const isActive = openSkill === group.id;
+            const isHovered = hovered?.id === group.id;
+
+            return (
+              <li
+                key={group.id}
+                ref={(node) => {
+                  if (node) rowRefs.current.set(group.id, node);
+                  else rowRefs.current.delete(group.id);
+                }}
+              >
+                <Reveal delay={0.24 + index * 0.06} y={18}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenSkill(isActive ? null : group.id)}
+                    onMouseEnter={() => highlight(group.id)}
+                    onMouseLeave={() => highlight(null)}
+                    onFocus={() => highlight(group.id)}
+                    onBlur={() => highlight(null)}
+                    aria-pressed={isActive}
                     className={cn(
-                      "mono rounded-full border border-slate-800 bg-[#0f1420] px-3 py-1 text-sm text-slate-400 light:border-slate-200 light:bg-white light:text-slate-600",
-                      skillIndex % 5 === 0 && "border-blue-500/25",
+                      "w-full border-l py-6 pl-5 text-left transition-colors duration-400 focus-visible:outline-none focus-visible:border-sky-300",
+                      isActive || isHovered
+                        ? "border-sky-300/80"
+                        : "border-transparent hover:border-slate-100/25",
                     )}
                   >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </FadeIn>
-          ))}
-        </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="mono text-[0.58rem] tracking-[0.28em] text-slate-600">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3
+                        className={cn(
+                          "text-lg font-medium transition-colors duration-300",
+                          isActive || isHovered ? "text-sky-200" : "text-slate-100",
+                        )}
+                      >
+                        {group.label}
+                      </h3>
+                      <span className="mono ml-auto text-[0.56rem] uppercase tracking-[0.2em] text-slate-600">
+                        Orbit {group.orbit}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 pl-[2.1rem] text-sm leading-relaxed text-slate-500">
+                      {group.summary}
+                    </p>
+
+                    {/* Always rendered: the skills stay selectable and findable
+                        with the browser's own search. */}
+                    <div className="mt-4 flex flex-wrap gap-2 pl-[2.1rem]">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className={cn(
+                            "mono rounded-full border px-3 py-1 text-[0.68rem] transition-colors duration-300",
+                            isActive || isHovered
+                              ? "border-sky-300/35 text-sky-100/90"
+                              : "border-slate-100/12 text-slate-400",
+                          )}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </section>
+    </Chapter>
   );
 }
