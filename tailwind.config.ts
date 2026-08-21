@@ -17,39 +17,41 @@ const config: Config = {
         fold: { raw: "(max-width: 280px)" },
         tv: { raw: "(min-width: 3840px)" },
         touch: { raw: "(hover: none) and (pointer: coarse)" },
-        stylus: { raw: "(hover: none) and (pointer: fine)" },
+        fine: { raw: "(hover: hover) and (pointer: fine)" },
       },
       colors: {
-        background: "var(--bg-primary)",
-        surface: "var(--bg-secondary)",
-        border: "var(--border)",
+        void: "var(--bg-void)",
+        panel: "var(--bg-panel)",
+        hairline: "var(--border-hairline)",
         foreground: "var(--text-primary)",
         muted: "var(--text-muted)",
-        blueAccent: "var(--accent-primary)",
-        indigoGlow: "var(--accent-glow)",
-        greenAccent: "var(--accent-green)",
+        cyanAccent: "var(--accent-cyan)",
+        indigoAccent: "var(--accent-indigo)",
+        violetAccent: "var(--accent-violet)",
       },
       fontFamily: {
         sans: ["Space Grotesk", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
-      boxShadow: {
-        "blue-glow": "0 0 30px rgba(59, 130, 246, 0.12)",
-        "green-glow": "0 0 28px rgba(16, 185, 129, 0.18)",
+      transitionDuration: {
+        400: "400ms",
       },
       keyframes: {
-        blink: {
-          "0%, 45%": { opacity: "1" },
-          "46%, 100%": { opacity: "0" },
+        // Expanding ring on an interactive body's screen marker.
+        "marker-ping": {
+          "0%": { transform: "scale(1)", opacity: "0.7" },
+          "70%": { transform: "scale(2.1)", opacity: "0" },
+          "100%": { transform: "scale(2.1)", opacity: "0" },
         },
-        "slow-pulse": {
-          "0%, 100%": { opacity: "0.65" },
-          "50%": { opacity: "1" },
+        // Travelling highlight down the scroll-hint rule.
+        "scroll-hint": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(300%)" },
         },
       },
       animation: {
-        blink: "blink 1s steps(1) infinite",
-        "slow-pulse": "slow-pulse 3s ease-in-out infinite",
+        "marker-ping": "marker-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite",
+        "scroll-hint": "scroll-hint 2.4s ease-in-out infinite",
       },
     },
   },
