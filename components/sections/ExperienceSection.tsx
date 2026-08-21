@@ -1,89 +1,103 @@
-import { RadioTower } from "lucide-react";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+"use client";
 
-const education = [
-  {
-    year: "2023",
-    title: "B.Tech AI & Data Science",
-    place: "Amrita Vishwa Vidyapeetham, Bengaluru",
-    result: "CGPA: 8.37",
-  },
-  {
-    year: "2021",
-    title: "Higher Secondary",
-    place: "Narayana College, Hyderabad",
-    result: "95.5%",
-  },
-];
+import { chapters, stationModules } from "@/lib/profile";
+import { Chapter, ChapterLabel } from "@/components/shared/Chapter";
+import { Reveal, RevealHeading } from "@/components/shared/Reveal";
+import { useJourney } from "@/components/space/JourneyProvider";
+import { cn } from "@/lib/utils";
 
 export function ExperienceSection() {
+  const { highlight, hovered } = useJourney();
+  const chapter = chapters[4];
+
   return (
-    <section id="experience" className="bg-[#0f1420] px-4 py-20 light:bg-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          label="experience"
-          heading="Beyond the Code"
-          align="center"
+    <Chapter id={chapter.id} index={4} minHeight="min-h-[115vh]">
+      <div className="w-full max-w-[40rem]">
+        <ChapterLabel index={chapter.index} code={chapter.code} />
+
+        <RevealHeading
+          id={`${chapter.id}-heading`}
+          delay={0.08}
+          lines={[{ text: "Beyond the Code" }]}
+          className="mt-7 text-[clamp(2.2rem,5.6vw,4.2rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-slate-50"
         />
 
-        <FadeIn y={28}>
-          <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#080b12] p-6 shadow-2xl shadow-slate-950/20 light:border-slate-200 light:bg-slate-50 sm:p-8">
-            <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-emerald-400" />
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-              <div>
-                <div className="mb-5 grid size-12 place-items-center rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300">
-                  <RadioTower className="size-5" />
-                </div>
-                <h3 className="text-2xl font-semibold text-slate-50 light:text-slate-950">
-                  IEEE CIS Club
-                </h3>
-                <p className="mt-2 text-slate-400 light:text-slate-600">
-                  Publicity Chair / Senior Executive
-                </p>
-                <p className="mt-1 text-sm text-slate-500">
-                  Amrita Vishwa Vidyapeetham - 2023 to Present
-                </p>
-              </div>
+        <Reveal delay={0.18} y={18}>
+          <p className="mono mt-6 text-[0.62rem] uppercase tracking-[0.26em] text-slate-500">
+            Docked modules — leadership & education
+          </p>
+        </Reveal>
 
-              <div className="grid gap-4 text-slate-400 light:text-slate-600">
-                {[
-                  "Led social media and campus outreach campaigns, improving event visibility.",
-                  "Headed the PR team coordinating communication across student communities.",
-                  "Executed promotional strategies across digital marketing and class outreach.",
-                ].map((item) => (
-                  <div key={item} className="flex gap-3">
-                    <span className="mono mt-0.5 text-blue-400">-&gt;</span>
-                    <p className="leading-7">{item}</p>
+        {/* The rule down the left is the orbital trajectory the modules dock to. */}
+        <ol data-ui-panel className="relative mt-12 space-y-12">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-4 left-[3px] top-2 w-px bg-gradient-to-b from-sky-400/45 via-slate-100/12 to-transparent"
+          />
+
+          {stationModules.map((module, index) => {
+            const isHovered = hovered?.id === module.id;
+
+            return (
+              <li key={module.id} className="relative pl-9">
+                <Reveal delay={0.22 + index * 0.09} y={22}>
+                  <div
+                    onMouseEnter={() => highlight(module.id)}
+                    onMouseLeave={() => highlight(null)}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute left-0 top-2 size-[7px] rounded-full border transition-all duration-400",
+                        isHovered
+                          ? "border-sky-300 bg-sky-300 shadow-[0_0_14px_rgba(125,211,252,0.85)]"
+                          : "border-slate-500 bg-[#03050f]",
+                      )}
+                    />
+
+                    <div className="mono flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.58rem] uppercase tracking-[0.26em]">
+                      <span className="text-sky-300/85">{module.kind}</span>
+                      <span aria-hidden="true" className="h-2.5 w-px bg-slate-700" />
+                      <span className="text-slate-500">{module.year}</span>
+                    </div>
+
+                    <h3
+                      className={cn(
+                        "mt-3 text-xl font-medium transition-colors duration-300",
+                        isHovered ? "text-sky-200" : "text-slate-100",
+                      )}
+                    >
+                      {module.title}
+                    </h3>
+
+                    <p className="mt-1.5 text-sm text-slate-300">{module.subtitle}</p>
+                    <p className="mono mt-1 text-[0.66rem] text-slate-500">
+                      {module.place}
+                    </p>
+
+                    <ul className="mt-5 space-y-2.5">
+                      {module.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex gap-3 text-sm leading-relaxed text-slate-400"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mono mt-[0.3rem] text-[0.6rem] text-sky-400/70"
+                          >
+                            —
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {education.map((item, index) => (
-            <FadeIn key={item.title} delay={index * 0.1} y={18}>
-              <div className="relative rounded-2xl border border-slate-800 bg-[#080b12]/70 p-6 light:border-slate-200 light:bg-slate-50">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-full border border-blue-500/30 bg-blue-500/10 text-sm font-semibold text-blue-300">
-                    {item.year}
-                  </span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-blue-500/60 to-transparent" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-50 light:text-slate-950">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-slate-400 light:text-slate-600">
-                  {item.place}
-                </p>
-                <p className="mono mt-4 text-sm text-blue-300">{item.result}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
       </div>
-    </section>
+    </Chapter>
   );
 }
