@@ -1,170 +1,122 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, Download, ExternalLink } from "lucide-react";
-import { profile } from "@/lib/profile";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
-import { WebGLShader } from "@/components/ui/web-gl-shader";
-
-const TRAINING_DURATION_MS = 4000;
-const INITIAL_TRAINING_PROGRESS = 47;
-
-function getTrainingMetrics(progress: number) {
-  const clamped = Math.max(0, Math.min(100, progress));
-
-  return {
-    progress: Math.round(clamped),
-    epoch: Math.max(1, Math.round(clamped)),
-    loss: (0.8 - (clamped / 100) * 0.7688).toFixed(4),
-    accuracy: (0.5 + (clamped / 100) * 0.4841).toFixed(4),
-    blocks: Math.max(0, Math.min(20, Math.round(clamped / 5))),
-  };
-}
+import { ArrowRight, Download } from "lucide-react";
+import { chapters, heroStats, profile } from "@/lib/profile";
+import { Chapter } from "@/components/shared/Chapter";
+import { Reveal, RevealHeading } from "@/components/shared/Reveal";
+import { SpaceButton } from "@/components/ui/space-button";
+import { useJourney } from "@/components/space/JourneyProvider";
+import { asset } from "@/lib/utils";
 
 export function HeroSection() {
-  const [metrics, setMetrics] = useState(() =>
-    getTrainingMetrics(INITIAL_TRAINING_PROGRESS),
-  );
-
-  useEffect(() => {
-    let frameId = 0;
-    const startedAt =
-      performance.now() -
-      (INITIAL_TRAINING_PROGRESS / 100) * TRAINING_DURATION_MS;
-
-    const tick = () => {
-      const elapsed = performance.now() - startedAt;
-      const progress = ((elapsed % TRAINING_DURATION_MS) / TRAINING_DURATION_MS) * 100;
-
-      setMetrics(getTrainingMetrics(progress));
-      frameId = window.requestAnimationFrame(tick);
-    };
-
-    frameId = window.requestAnimationFrame(tick);
-
-    return () => window.cancelAnimationFrame(frameId);
-  }, []);
-
-  const terminalBar = useMemo(() => {
-    const filled = "█".repeat(metrics.blocks);
-    const empty = "░".repeat(20 - metrics.blocks);
-    return `${filled}${empty}`;
-  }, [metrics.blocks]);
+  const { scrollToChapter, reducedMotion } = useJourney();
+  const chapter = chapters[0];
 
   return (
-    <section
-      id="home"
-      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#080b12] px-4 py-28 light:bg-slate-50 sm:px-6 lg:px-8"
-    >
-      <WebGLShader className="opacity-100 transition-opacity duration-500 light:opacity-0" />
-      <div className="dot-grid absolute inset-0 -z-10 opacity-20 light:opacity-[0.12]" />
-      <div className="absolute left-0 top-1/4 -z-10 h-px w-full blue-flow-line opacity-50 light:opacity-[0.15]" />
-      <div className="absolute bottom-1/4 left-0 -z-10 h-px w-full blue-flow-line opacity-30 light:opacity-20" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_42%,rgba(59,130,246,0.18),transparent_36%),linear-gradient(180deg,rgba(8,11,18,0.42),#080b12_92%)] light:bg-[linear-gradient(115deg,rgba(96,165,250,0.16),transparent_34%),linear-gradient(245deg,rgba(16,185,129,0.12),transparent_38%),linear-gradient(180deg,#f8fafc_0%,#edf5ff_46%,#ffffff_100%)]" />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        <FadeIn delay={0.1} y={18}>
-          <span className="mono inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-medium text-emerald-300 shadow-green-glow light:text-emerald-700">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-            </span>
-            {profile.availability}
-          </span>
-        </FadeIn>
-
-        <FadeIn delay={0.2} y={40} className="mt-8">
-          <h1 className="max-w-5xl text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[0.98] text-slate-50 light:text-slate-950">
-            Building{" "}
-            <span className="glow-text block sm:inline">
-              Intelligent Systems
-            </span>{" "}
-            That Scale
-          </h1>
-        </FadeIn>
-
-        <FadeIn delay={0.4} y={20}>
-          <p className="mono mt-6 text-sm text-slate-400 light:text-slate-600 sm:text-lg">
-            ML Engineer <span className="text-blue-400">&middot;</span> RAG
-            Pipelines <span className="text-blue-400">&middot;</span> MLOps{" "}
-            <span className="text-blue-400">&middot;</span> LLM Systems
+    <Chapter id={chapter.id} index={0} className="justify-center py-20 lg:py-20">
+      {/* The 3D subject occupies the right of the frame, so the type column
+          is capped well short of the viewport width. */}
+      <div className="w-full max-w-[36rem]">
+        <Reveal y={14} delay={0.05}>
+          <p className="mono text-[0.66rem] uppercase tracking-[0.34em] text-sky-300/90">
+            ML Engineer <span className="text-slate-600">·</span> Builder{" "}
+            <span className="text-slate-600">·</span> Problem Solver
           </p>
-        </FadeIn>
+        </Reveal>
 
-        <FadeIn delay={0.5} y={18} className="mt-8 w-full max-w-3xl">
-          <div className="rounded-2xl border border-slate-800 bg-[#0a0f1a]/88 p-4 text-left shadow-2xl shadow-blue-950/20 backdrop-blur light:border-slate-200 light:bg-white/90 light:shadow-blue-200/30">
-            <div className="mono flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] text-slate-400 light:text-slate-500 sm:text-sm">
-              <span className="text-blue-300 light:text-blue-600">$ python train.py</span>
-              <span>Epoch {metrics.epoch}/100</span>
-              <span className="hidden text-blue-300 sm:inline">
-                [{terminalBar}]
-              </span>
-              <span>{metrics.progress}%</span>
-              <span>loss: {metrics.loss}</span>
-              <span>acc: {metrics.accuracy}</span>
-            </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-900 light:bg-slate-200">
-              <div
-                style={{ width: `${metrics.progress}%` }}
-                className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 shadow-[0_0_18px_rgba(59,130,246,0.55)] transition-[width] duration-75"
-              />
-            </div>
+        <RevealHeading
+          as="h1"
+          id={`${chapter.id}-heading`}
+          delay={0.12}
+          lines={[
+            "Building",
+            { text: "Intelligent", accent: true },
+            "Systems",
+            "That Scale.",
+          ]}
+          className="mt-7 text-[clamp(2.6rem,7.4vw,5.6rem)] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-slate-50"
+          accentClassName="bg-gradient-to-r from-sky-300 via-indigo-300 to-violet-400 bg-clip-text text-transparent"
+        />
+
+        <Reveal delay={0.45} y={20}>
+          <p className="mt-7 max-w-md text-[0.95rem] leading-[1.85] text-slate-400">
+            I build production-grade ML systems, from RAG pipelines to MLOps and
+            LLM applications. Turning data into real-world impact.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.58} y={20}>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <SpaceButton size="lg" onClick={() => scrollToChapter(3)}>
+              Explore My Work
+              <ArrowRight className="size-4 transition-transform duration-400 group-hover:translate-x-1" />
+            </SpaceButton>
+
+            <SpaceButton asChild variant="ghost" size="lg">
+              <a href={asset(profile.resumePath)} download>
+                Download Resume
+                <Download className="size-4 transition-transform duration-400 group-hover:translate-y-0.5" />
+              </a>
+            </SpaceButton>
           </div>
-        </FadeIn>
+        </Reveal>
 
-        <FadeIn
-          delay={0.65}
-          y={20}
-          className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <LiquidButton asChild size="xl" className="w-full sm:w-auto">
-            <a href="#projects">
-              <ArrowDown className="size-5" />
-              View My Work
-            </a>
-          </LiquidButton>
-          <LiquidButton
-            asChild
-            size="xl"
-            className="w-full border-blue-500/30 text-blue-300 sm:w-auto light:text-blue-700"
-          >
-            <a href={profile.resumePath} download>
-              <Download className="size-5" />
-              Download Resume
-            </a>
-          </LiquidButton>
-          <LiquidButton
-            asChild
-            size="xl"
-            className="w-full border-emerald-400/25 text-emerald-300 sm:w-auto light:text-emerald-700"
-          >
-            <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-              <ExternalLink className="size-5" />
-              GitHub
-            </a>
-          </LiquidButton>
-        </FadeIn>
-
-        <FadeIn delay={0.8} y={18} className="mt-12 w-full max-w-2xl">
-          <div className="grid grid-cols-3 divide-x divide-slate-800 rounded-2xl border border-slate-800 bg-[#0a0f1a]/60 p-4 backdrop-blur light:divide-slate-200 light:border-slate-200 light:bg-white/85 light:shadow-xl light:shadow-blue-100/70 sm:p-6">
-            {[
-              { value: profile.cgpa, label: "CGPA" },
-              { value: "4", label: "Projects" },
-              { value: "3", label: "Cloud Platforms" },
-            ].map((stat) => (
-              <div key={stat.label} className="px-2 text-center">
-                <div className="glow-text text-2xl font-bold sm:text-3xl">
+        <Reveal delay={0.72} y={20}>
+          <dl className="mt-11 grid max-w-lg grid-cols-3 gap-x-4 border-t border-slate-100/10 pt-6">
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <dd className="text-2xl font-semibold text-slate-100 sm:text-3xl">
                   {stat.value}
-                </div>
-                <div className="mt-1 text-xs text-slate-500 sm:text-sm">
+                </dd>
+                <dt className="mono mt-2 text-[0.58rem] uppercase tracking-[0.22em] text-slate-500">
                   {stat.label}
-                </div>
+                </dt>
               </div>
             ))}
+          </dl>
+        </Reveal>
+
+        <Reveal delay={0.85} y={16}>
+          <div className="mono mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.6rem] uppercase tracking-[0.24em] text-slate-500">
+            <span className="flex items-center gap-2">
+              <span className="relative flex size-1.5">
+                {!reducedMotion ? (
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                ) : null}
+                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+              </span>
+              {profile.availability}
+            </span>
+            <span aria-hidden="true" className="h-3 w-px bg-slate-700" />
+            <span>Current Location — {profile.location}</span>
           </div>
-        </FadeIn>
+        </Reveal>
       </div>
-    </section>
+
+      {/* Scroll affordance, centred under the whole frame. */}
+      <Reveal
+        delay={1}
+        y={12}
+        className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center"
+      >
+        <button
+          type="button"
+          onClick={() => scrollToChapter(1)}
+          className="pointer-events-auto mono flex flex-col items-center gap-3 text-[0.56rem] uppercase tracking-[0.34em] text-slate-500 transition-colors hover:text-sky-300 focus-visible:outline-none focus-visible:text-sky-300"
+        >
+          <span
+            aria-hidden="true"
+            className="relative h-9 w-px overflow-hidden bg-slate-700/70"
+          >
+            <span
+              className={`absolute inset-x-0 top-0 h-3 bg-sky-300 ${
+                reducedMotion ? "" : "animate-scroll-hint"
+              }`}
+            />
+          </span>
+          Scroll to Explore
+        </button>
+      </Reveal>
+    </Chapter>
   );
 }
