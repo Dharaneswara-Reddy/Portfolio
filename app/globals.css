@@ -2,24 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Two grades of the same interstellar palette. "Deep space" is the default;
+ * "nebula" lifts the blacks for brighter viewing conditions. Neither goes
+ * light — a white page behind a starfield would break the illusion — so the
+ * toggle changes exposure rather than inverting the design.
+ */
 :root,
 .dark {
-  --bg-primary: #080b12;
-  --bg-secondary: #0f1420;
-  --accent-primary: #3b82f6;
-  --accent-glow: #6366f1;
-  --accent-green: #10b981;
+  --bg-void: #03050f;
+  --bg-panel: rgba(8, 12, 26, 0.72);
+  --border-hairline: rgba(226, 232, 240, 0.1);
   --text-primary: #f1f5f9;
   --text-muted: #64748b;
-  --border: #1e293b;
+  --accent-cyan: #7dd3fc;
+  --accent-indigo: #818cf8;
+  --accent-violet: #a78bfa;
 }
 
 .light {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
+  --bg-void: #0b1024;
+  --bg-panel: rgba(20, 27, 51, 0.72);
+  --border-hairline: rgba(226, 232, 240, 0.16);
+  --text-primary: #f8fafc;
+  --text-muted: #8ca0bf;
 }
 
 * {
@@ -28,22 +34,48 @@
 
 html {
   scroll-behavior: smooth;
+  /* The fixed nav must not cover a section when a chapter link is activated. */
+  scroll-padding-top: 4rem;
+}
+
+html {
+  /*
+   * Only the root element's background propagates to the viewport canvas,
+   * which paints *below* negative z-index elements. The scene canvas sits at
+   * z-index -10, so this is the one backdrop that does not cover it — and it
+   * is also the only backdrop if WebGL is unavailable.
+   */
+  background: var(--bg-void);
 }
 
 html,
 body {
   min-height: 100%;
-  background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   overflow-x: hidden;
+  /*
+   * Must stay transparent: a background here would paint as an ordinary
+   * block box, on top of the scene canvas, and hide it completely.
+   */
+  background: transparent;
+}
+
+/*
+ * Sections must stay transparent: the scene canvas sits at z-index -10, and
+ * any opaque background in normal flow would paint straight over it.
+ */
+main,
+main > section {
+  background: transparent;
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.32);
+  background: rgba(125, 211, 252, 0.3);
   color: #f8fafc;
 }
 
@@ -52,40 +84,51 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-.dot-grid {
-  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.light .dot-grid {
-  background-image: radial-gradient(circle, rgba(30, 41, 59, 0.16) 1px, transparent 1px);
-}
-
-.glow-text {
-  background: linear-gradient(135deg, #60a5fa 0%, #818cf8 48%, #a78bfa 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .mono {
-  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-.blue-flow-line {
-  background:
-    linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.64), transparent),
-    linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.22), transparent);
-  filter: blur(0.2px);
+/* Custom cursor is only ever enabled on fine pointers; see SpaceCursor. */
+body.has-space-cursor,
+body.has-space-cursor a,
+body.has-space-cursor button {
+  cursor: none;
+}
+
+/* Keyboard focus must remain obvious over a busy background. */
+:focus-visible {
+  outline: 1px solid rgba(125, 211, 252, 0.85);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  border-radius: 9999px;
+  background: #03050f;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 }
