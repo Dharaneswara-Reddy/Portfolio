@@ -1,144 +1,145 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, Github, Linkedin, Mail, Phone } from "lucide-react";
-import { profile } from "@/lib/profile";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { LiquidButton, MetalButton } from "@/components/ui/liquid-glass-button";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { chapters, contactChannels, profile } from "@/lib/profile";
+import { Chapter, ChapterLabel } from "@/components/shared/Chapter";
+import { Reveal, RevealHeading } from "@/components/shared/Reveal";
+import { SpaceButton } from "@/components/ui/space-button";
+import { asset } from "@/lib/utils";
+
+const ICONS = {
+  mail: Mail,
+  phone: Phone,
+  github: Github,
+  linkedin: Linkedin,
+} as const;
 
 export function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const chapter = chapters[5];
+  const [copied, setCopied] = useState<string | null>(null);
 
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+  const copy = async (id: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(id);
+      window.setTimeout(() => setCopied((current) => (current === id ? null : current)), 1800);
+    } catch {
+      // Clipboard can be blocked by permissions; the link itself still works.
+      setCopied(null);
+    }
   };
 
   return (
-    <section
-      id="contact"
-      className="dot-grid bg-[#080b12] px-4 py-24 light:bg-slate-50 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-4xl text-center">
-        <SectionHeading
-          label="contact"
-          heading="Let's Build Something"
-          align="center"
+    <Chapter id={chapter.id} index={5} minHeight="min-h-[115vh]">
+      <div className="w-full max-w-[40rem]">
+        <ChapterLabel index={chapter.index} code={chapter.code} />
+
+        <RevealHeading
+          id={`${chapter.id}-heading`}
+          delay={0.08}
+          lines={[
+            "Let's Build Something",
+            { text: "Beyond the Horizon.", accent: true },
+          ]}
+          className="mt-7 text-[clamp(2rem,5.2vw,3.8rem)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-slate-50"
+          accentClassName="bg-gradient-to-r from-sky-300 via-indigo-300 to-violet-400 bg-clip-text text-transparent"
         />
 
-        <FadeIn y={18}>
-          <p className="mx-auto max-w-2xl text-xl leading-8 text-slate-400 light:text-slate-600">
+        <Reveal delay={0.24} y={20}>
+          <p className="mt-8 max-w-md text-[0.95rem] leading-[1.85] text-slate-400">
             Open to internships, research collaborations, and interesting ML
             problems.
           </p>
-        </FadeIn>
+        </Reveal>
 
-        <FadeIn delay={0.12} y={26} className="mt-10">
-          <div className="mx-auto rounded-3xl border border-slate-800 bg-[#0f1420]/80 p-6 text-left shadow-2xl shadow-blue-950/20 backdrop-blur light:border-slate-200 light:bg-white/90 sm:p-10">
-            <div className="grid gap-4">
-              <ContactRow
-                icon={<Mail className="size-5" />}
-                label="Email"
-                value={profile.email}
-                href={`mailto:${profile.email}`}
-                action={
-                  <button
-                    type="button"
-                    aria-label="Copy email"
-                    onClick={copyEmail}
-                    className="grid size-10 place-items-center rounded-full border border-slate-800 text-slate-400 transition hover:border-blue-400/60 hover:text-blue-300 light:border-slate-200 light:text-slate-600"
-                  >
-                    {copied ? (
-                      <Check className="size-4 text-emerald-400" />
+        <ul data-ui-panel className="mt-11 divide-y divide-slate-100/10 border-y border-slate-100/10">
+          {contactChannels.map((channel, index) => {
+            const Icon = ICONS[channel.icon];
+            const external = channel.href.startsWith("http");
+
+            return (
+              <li key={channel.id}>
+                <Reveal delay={0.3 + index * 0.07} y={16}>
+                  <div className="group flex items-center gap-4 py-5">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-slate-500 transition-colors duration-300 group-hover:text-sky-300"
+                    />
+
+                    <a
+                      href={channel.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noreferrer" : undefined}
+                      className="min-w-0 flex-1 focus-visible:outline-none"
+                    >
+                      <span className="mono block text-[0.56rem] uppercase tracking-[0.26em] text-slate-500">
+                        {channel.label}
+                      </span>
+                      <span className="mt-1.5 block break-words text-sm text-slate-200 transition-colors duration-300 group-hover:text-sky-200">
+                        {channel.value}
+                      </span>
+                    </a>
+
+                    {channel.copyable ? (
+                      <button
+                        type="button"
+                        onClick={() => copy(channel.id, channel.value)}
+                        aria-label={`Copy ${channel.label.toLowerCase()}`}
+                        className="grid size-9 shrink-0 place-items-center rounded-full border border-slate-100/12 text-slate-500 transition-colors hover:border-sky-300/40 hover:text-sky-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-400/70"
+                      >
+                        {copied === channel.id ? (
+                          <Check className="size-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="size-3.5" />
+                        )}
+                      </button>
                     ) : (
-                      <Copy className="size-4" />
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-slate-600 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300"
+                      />
                     )}
-                  </button>
-                }
-              />
-              <ContactRow
-                icon={<Phone className="size-5" />}
-                label="Phone"
-                value={profile.phone}
-                href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              />
-              <ContactRow
-                icon={<Github className="size-5" />}
-                label="GitHub"
-                value="github.com/Dharaneswara-Reddy"
-                href={profile.githubUrl}
-              />
-              <ContactRow
-                icon={<Linkedin className="size-5" />}
-                label="LinkedIn"
-                value="linkedin.com/in/palle-venkata-reddy/"
-                href={profile.linkedinUrl}
-              />
-            </div>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center">
-              <LiquidButton asChild size="xl">
-                <a href={`mailto:${profile.email}`}>
-                  <Mail className="size-5" />
-                  Send Email
-                </a>
-              </LiquidButton>
-              <MetalButton asChild variant="default" size="xl">
-                <a href={profile.resumePath} download>
-                  <Download className="size-5" />
-                  Download Resume
-                </a>
-              </MetalButton>
-            </div>
+        <Reveal delay={0.6} y={20}>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <SpaceButton asChild size="lg">
+              <a href={`mailto:${profile.email}`}>
+                Send Email
+                <Mail className="size-4" />
+              </a>
+            </SpaceButton>
+            <SpaceButton asChild variant="outline" size="lg">
+              <a href={asset(profile.resumePath)} download>
+                Download Resume
+                <Download className="size-4" />
+              </a>
+            </SpaceButton>
           </div>
-        </FadeIn>
+        </Reveal>
 
-        <FadeIn delay={0.2} y={18} className="mt-8">
-          <span className="mono inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-medium text-emerald-300 light:text-emerald-700">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-            </span>
-            Available for 2026 internship opportunities
-          </span>
-        </FadeIn>
+        <Reveal delay={0.72} y={16}>
+          <p className="mono mt-10 flex items-center gap-2.5 text-[0.6rem] uppercase tracking-[0.26em] text-slate-500">
+            <span className="size-1.5 rounded-full bg-emerald-400" />
+            {profile.availabilityNote}
+          </p>
+        </Reveal>
       </div>
-    </section>
-  );
-}
-
-function ContactRow({
-  icon,
-  label,
-  value,
-  href,
-  action,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  href: string;
-  action?: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-4 rounded-2xl border border-slate-800 bg-[#080b12]/70 p-4 light:border-slate-200 light:bg-slate-50">
-      <div className="grid size-11 shrink-0 place-items-center rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300">
-        {icon}
-      </div>
-      <a
-        href={href}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noreferrer" : undefined}
-        className="min-w-0 flex-1"
-      >
-        <div className="mono text-xs text-slate-500">{label}</div>
-        <div className="mt-1 break-words text-sm font-medium text-slate-200 transition hover:text-blue-300 light:text-slate-800 light:hover:text-blue-600 sm:text-base">
-          {value}
-        </div>
-      </a>
-      {action}
-    </div>
+    </Chapter>
   );
 }
