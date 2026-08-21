@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { siteHost } from "@/lib/site";
 
 export const runtime = "edge";
 export const size = {
@@ -66,7 +67,7 @@ export default function Image() {
             marginTop: 36,
           }}
         >
-          venkat-portfolio.vercel.app
+          {siteHost}
         </div>
       </div>
     ),
