@@ -12,17 +12,18 @@ const projectRoot = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
+  // Set NEXT_PUBLIC_BASE_PATH to deploy under a repository subpath; the same
+  // value feeds lib/utils' asset() so files in public/ resolve too.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   compress: true,
   turbopack: {
     root: projectRoot,
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "images.higgs.ai" },
-      { protocol: "https", hostname: "motionsites.ai" },
-    ],
+    // The scene is entirely procedural and every asset is local, so no
+    // remote image hosts are allowed.
+    remotePatterns: [],
     deviceSizes: [360, 480, 640, 750, 828, 1080, 1200, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
