@@ -104,7 +104,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
+      {/*
+        Browser extensions (Bitdefender's TrafficLight, Grammarly and similar)
+        stamp attributes onto <body> before React hydrates, which otherwise
+        reports a hydration mismatch. This silences that one element; it does
+        not hide genuine mismatches in the tree below.
+      */}
+      <body
+        suppressHydrationWarning
+        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
