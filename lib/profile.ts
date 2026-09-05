@@ -14,7 +14,7 @@ export const profile = {
   coordinates: { lat: "12.9716° N", lng: "77.5946° E" },
   githubUrl: "https://github.com/Dharaneswara-Reddy",
   githubHandle: "github.com/Dharaneswara-Reddy",
-  linkedinUrl: "https://www.linkedin.com/in/palle-venkata-reddy-470a382ab/",
+  linkedinUrl: "https://www.linkedin.com/in/palle-venkata-reddy/",
   linkedinHandle: "linkedin.com/in/palle-venkata-reddy",
   resumePath: "/resume-2.pdf",
   availability: "Open to internships & collaborations",
@@ -42,7 +42,7 @@ export const navLinks = chapters
 
 export const heroStats = [
   { value: profile.cgpa, label: "CGPA", detail: "B.Tech AI & DS" },
-  { value: "6", label: "Projects", detail: "Shipped systems" },
+  { value: "3", label: "Projects", detail: "Shipped systems" },
   { value: "1112", label: "Codeforces", detail: "100+ on LeetCode" },
 ];
 
@@ -189,12 +189,12 @@ export const projects = [
     links: [
       { label: "Live Site", href: "https://codearena-live.duckdns.org" },
     ],
-    orbit: 42,
-    radius: 4.4,
+    orbit: 46,
+    radius: 4.6,
     hue: 0.55,
-    speed: 0.088,
+    speed: 0.084,
     inclination: 0.1,
-    phase: 0.2,
+    phase: 0.4,
   },
   {
     id: "aiops",
@@ -222,12 +222,12 @@ export const projects = [
     links: [
       { label: "Live Demo", href: "https://d269rj5uf8ejau.cloudfront.net" },
     ],
-    orbit: 56,
-    radius: 4.6,
+    orbit: 72,
+    radius: 4.4,
     hue: 0.72,
-    speed: 0.07,
+    speed: 0.056,
     inclination: -0.14,
-    phase: 1.9,
+    phase: 2.6,
   },
   {
     id: "churn",
@@ -262,113 +262,12 @@ export const projects = [
         href: "https://github.com/Dharaneswara-Reddy/Churn_ML_System",
       },
     ],
-    orbit: 72,
+    orbit: 100,
     radius: 4.0,
     hue: 0.09,
-    speed: 0.056,
+    speed: 0.036,
     inclination: 0.19,
-    phase: 3.6,
-  },
-  {
-    id: "recipe",
-    number: "04",
-    title: "Multi-Lingual Recipe Generation",
-    badges: ["RAG", "LLM", "Vector DB"],
-    status: "Completed",
-    period: "Oct 2025 - Nov 2025",
-    statusTone: "green" as const,
-    tagline:
-      "Retrieval-Augmented Generation system for multilingual recipe creation.",
-    points: [
-      "Embedded a 2.3GB Recipe NLG dataset and indexed vectors in a vector database.",
-      "Optimized preprocessing and embedding workflows for a 35% latency reduction.",
-      "Built a multilingual LLM pipeline covering 7+ Indian languages.",
-      "Automated translation flow with improved output consistency.",
-    ],
-    metrics: [
-      { value: "2.3GB", label: "Dataset embedded" },
-      { value: "-35%", label: "Latency" },
-      { value: "7+", label: "Languages" },
-    ],
-    tech: ["Python", "RAG", "Vector DB", "LLM APIs", "Embeddings", "Multilingual NLP"],
-    links: [
-      {
-        label: "View Code",
-        href: "https://github.com/Dharaneswara-Reddy/Multilingual_Recipe_Genarator",
-      },
-    ],
-    orbit: 88,
-    radius: 3.8,
-    hue: 0.45,
-    speed: 0.044,
-    inclination: -0.07,
-    phase: 5.1,
-  },
-  {
-    id: "student",
-    number: "05",
-    title: "Student Performance Prediction System",
-    badges: ["ML", "Pipeline", "Deployment"],
-    status: "Completed",
-    period: "Apr 2025 - May 2025",
-    statusTone: "green" as const,
-    tagline:
-      "Full ML lifecycle from ingestion and preprocessing to training and deployment.",
-    points: [
-      "Automated pipelines for feature engineering, model training, evaluation, and batch prediction.",
-      "Built regression and classification models with 20-25% prediction stability improvement.",
-      "Designed the project as a reproducible, industry-style ML pipeline.",
-    ],
-    metrics: [
-      { value: "20-25%", label: "Stability gain" },
-      { value: "E2E", label: "Pipeline" },
-    ],
-    tech: ["Python", "Scikit-Learn", "Pandas", "Flask", "Streamlit", "Batch Prediction"],
-    links: [
-      {
-        label: "View Code",
-        href: "https://github.com/Dharaneswara-Reddy/End-to-End-Student-Data-Analysis-Project",
-      },
-    ],
-    orbit: 104,
-    radius: 3.6,
-    hue: 0.3,
-    speed: 0.034,
-    inclination: 0.13,
-    phase: 2.7,
-  },
-  {
-    id: "datalake",
-    number: "06",
-    title: "Scalable E-Commerce Azure Data Lake",
-    badges: ["Azure", "ETL", "Data Lake"],
-    status: "Completed",
-    period: "Completed",
-    statusTone: "blue" as const,
-    tagline:
-      "Cloud data architecture for the Olist e-commerce dataset with automated ETL orchestration.",
-    points: [
-      "Designed a data lake architecture with Azure Data Factory, ADLS Gen2, and Azure Synapse.",
-      "Automated ingestion and transformation workflows to reduce manual ETL effort by 50%.",
-      "Modeled analytics-ready layers for reporting and downstream machine learning use cases.",
-    ],
-    metrics: [
-      { value: "-50%", label: "Manual ETL" },
-      { value: "3", label: "Azure services" },
-    ],
-    tech: ["Azure Data Factory", "ADLS Gen2", "Azure Synapse", "ETL", "Data Lake"],
-    links: [
-      {
-        label: "View Code",
-        href: "https://github.com/Dharaneswara-Reddy/Design-and-Deployment-of-Big-Data-Analytics-Pipeline-on-Azure",
-      },
-    ],
-    orbit: 120,
-    radius: 4.2,
-    hue: 0.86,
-    speed: 0.028,
-    inclination: -0.16,
-    phase: 4.4,
+    phase: 4.8,
   },
 ];
 
