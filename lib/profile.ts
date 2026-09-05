@@ -2,29 +2,28 @@ export const profile = {
   name: "Venkata Dharaneswara Reddy Palle",
   shortName: "Venkat",
   initials: "VDR",
-  role: "Machine Learning Engineer",
+  role: "Software & Machine Learning Engineer",
   tagline: "ML Engineer · Builder · Problem Solver",
   education:
     "B.Tech AI & Data Science at Amrita Vishwa Vidyapeetham, Bengaluru",
   batch: "2023-27",
-  cgpa: "8.37",
+  cgpa: "8.31",
   email: "dharaneswar339@gmail.com",
   phone: "+91-8247461148",
   location: "Bengaluru, India",
   coordinates: { lat: "12.9716° N", lng: "77.5946° E" },
   githubUrl: "https://github.com/Dharaneswara-Reddy",
   githubHandle: "github.com/Dharaneswara-Reddy",
-  linkedinUrl: "https://www.linkedin.com/in/venkata-dharaneswara-reddy-palle",
+  linkedinUrl: "https://www.linkedin.com/in/palle-venkata-reddy-470a382ab/",
   linkedinHandle: "linkedin.com/in/palle-venkata-reddy",
-  resumePath: "/venkat-resume.pdf",
+  resumePath: "/resume-2.pdf",
   availability: "Open to internships & collaborations",
   availabilityNote: "Available for 2026 internship opportunities",
 };
 
 /**
  * The six chapters double as page anchors and as destinations on the 3D
- * camera path. `code` is the HUD label, `distance` the fictional readout
- * shown while travelling between them.
+ * camera path. `code` is the HUD label shown while travelling between them.
  */
 export const chapters = [
   { id: "home", index: "01", label: "Home", code: "LAUNCH PAD" },
@@ -43,21 +42,21 @@ export const navLinks = chapters
 
 export const heroStats = [
   { value: profile.cgpa, label: "CGPA", detail: "B.Tech AI & DS" },
-  { value: "4", label: "Projects", detail: "Shipped systems" },
-  { value: "3", label: "Cloud Platforms", detail: "GCP · Azure · Docker" },
+  { value: "6", label: "Projects", detail: "Shipped systems" },
+  { value: "1112", label: "Codeforces", detail: "100+ on LeetCode" },
 ];
 
 export const aboutParagraphs = [
-  "I am a B.Tech student in Artificial Intelligence & Data Science at Amrita Vishwa Vidyapeetham, Bengaluru, with a CGPA of 8.37.",
-  "I build production-grade ML systems, from drift-aware retraining pipelines to multilingual RAG applications. I care about the full lifecycle: clean data, reliable inference, and systems that do not break at 3 AM.",
-  "Currently: Publicity Chair at IEEE CIS Club. Always: learning something I did not know yesterday.",
+  "I am a B.Tech student in Artificial Intelligence & Data Science at Amrita Vishwa Vidyapeetham, Bengaluru, with a CGPA of 8.31.",
+  "I am currently a Software Development Co-Op Intern at AlgoUniversity, backed by Y Combinator, building CodeArena — an online judge platform — from the ground up across backend and frontend in Go, React and MongoDB, under strict test-driven development.",
+  "I build systems that hold up in production: sandboxed code-execution engines, multi-agent RAG pipelines, and drift-aware ML services. I also published a hybrid optimisation algorithm on IEEE Xplore.",
 ];
 
 export const aboutFacts = [
   { label: "Degree", value: "B.Tech AI & DS", detail: "Amrita Vishwa Vidyapeetham" },
   { label: "CGPA", value: profile.cgpa, detail: "Batch of 2023-27" },
   { label: "Location", value: "Bengaluru", detail: "India" },
-  { label: "Focus", value: "ML · RAG · MLOps", detail: "LLM systems & cloud" },
+  { label: "Focus", value: "Backend · ML · Cloud", detail: "Go · Python · AWS" },
 ];
 
 /**
@@ -68,9 +67,15 @@ export const aboutFacts = [
 export const skillGroups = [
   {
     id: "languages",
-    label: "Languages",
+    label: "Languages & Fundamentals",
     summary: "The base layer everything else is written in.",
-    skills: ["Python", "Java", "SQL", "HTML+CSS"],
+    skills: [
+      "Python",
+      "Java",
+      "Go",
+      "Object-Oriented Programming",
+      "Data Structures & Algorithms",
+    ],
     orbit: 26,
     radius: 3.0,
     hue: 0.58,
@@ -78,18 +83,10 @@ export const skillGroups = [
     inclination: 0.05,
   },
   {
-    id: "ml-dl",
-    label: "ML / DL",
-    summary: "Modelling, training and squeezing accuracy out of data.",
-    skills: [
-      "PyTorch",
-      "Scikit-Learn",
-      "NumPy",
-      "Pandas",
-      "Feature Engineering",
-      "Model Optimization",
-      "NLP",
-    ],
+    id: "web",
+    label: "Web Development",
+    summary: "Interfaces and the APIs that feed them.",
+    skills: ["React", "REST APIs", "FastAPI", "Flask"],
     orbit: 36,
     radius: 4.2,
     hue: 0.62,
@@ -97,17 +94,10 @@ export const skillGroups = [
     inclination: -0.12,
   },
   {
-    id: "genai",
-    label: "GenAI & LLMs",
-    summary: "Retrieval, embeddings and agents on top of large models.",
-    skills: [
-      "RAG Pipelines",
-      "Vector Databases",
-      "LLM APIs",
-      "Prompt Engineering",
-      "AI Agents",
-      "Embeddings",
-    ],
+    id: "databases",
+    label: "Databases",
+    summary: "Modelling data so it stays fast and correct.",
+    skills: ["SQL", "MongoDB (NoSQL)", "Database Design"],
     orbit: 47,
     radius: 3.9,
     hue: 0.72,
@@ -115,18 +105,15 @@ export const skillGroups = [
     inclination: 0.16,
   },
   {
-    id: "mlops",
-    label: "MLOps",
-    summary: "Getting models to production and keeping them healthy there.",
+    id: "delivery",
+    label: "Version Control & CI/CD",
+    summary: "Getting work reviewed, tested and shipped repeatedly.",
     skills: [
-      "Docker",
-      "FastAPI",
-      "Flask",
-      "CI/CD",
+      "Git",
       "GitHub Actions",
-      "Drift Detection",
-      "Model Monitoring",
-      "Data Pipelines",
+      "Docker",
+      "Agile/Scrum",
+      "Test-Driven Development (TDD)",
     ],
     orbit: 59,
     radius: 4.6,
@@ -136,9 +123,14 @@ export const skillGroups = [
   },
   {
     id: "cloud",
-    label: "Cloud",
-    summary: "Where the pipelines and data lakes actually run.",
-    skills: ["Google Cloud Platform", "Microsoft Azure"],
+    label: "Cloud & Systems",
+    summary: "Where the services actually run, defined as code.",
+    skills: [
+      "AWS (ECS Fargate, RDS, S3, CloudFront)",
+      "RabbitMQ",
+      "Terraform",
+      "Microsoft Azure",
+    ],
     orbit: 70,
     radius: 3.4,
     hue: 0.5,
@@ -146,10 +138,18 @@ export const skillGroups = [
     inclination: 0.2,
   },
   {
-    id: "tools",
-    label: "Tools",
-    summary: "Daily drivers for building, shipping and debugging.",
-    skills: ["VS Code", "Streamlit", "Docker", "GitHub", "Linux (Fedora)"],
+    id: "ml",
+    label: "Machine Learning & AI",
+    summary: "Modelling, retrieval and agents on top of large models.",
+    skills: [
+      "PyTorch",
+      "Scikit-Learn",
+      "Pandas",
+      "NumPy",
+      "LLMs",
+      "RAG",
+      "LangChain/LangGraph",
+    ],
     orbit: 81,
     radius: 2.9,
     hue: 0.78,
@@ -165,42 +165,113 @@ export type SkillGroup = (typeof skillGroups)[number];
  */
 export const projects = [
   {
-    id: "churn",
+    id: "codearena",
     number: "01",
-    title: "Production-Grade Churn Prediction ML System",
+    title: "CodeArena — Online Judge Platform",
+    badges: ["Go", "React", "Docker"],
+    status: "In Progress",
+    period: "Mar 2026 - Present",
+    statusTone: "amber" as const,
+    tagline:
+      "Sandboxed competitive-programming judge built under strict test-driven development.",
+    points: [
+      "Built a sandboxed code-execution engine in Go (Gin, React, MongoDB, Docker) under strict TDD, decoupling verdict logic (Accepted, WA, TLE, MLE, OLE, Runtime/Compile Error) from Docker via interface-driven design across 5 languages in network-isolated, resource-capped containers.",
+      "Designed and built the React frontend's UI/UX — problem browsing, code editor, and submission-history views — focused on clarity and responsiveness for a competitive-programming workflow.",
+      "Architected asynchronous judging (API to RabbitMQ to worker pool to Docker) with at-least-once delivery, dead-lettering, and idempotent writes that prevent double-judging on redelivery.",
+      "Validated with 442 Go tests plus Docker containment and broker-recovery suites; migrated to ARM64 Graviton on AWS, served over HTTPS.",
+    ],
+    metrics: [
+      { value: "442", label: "Go tests" },
+      { value: "5", label: "Languages judged" },
+      { value: "ARM64", label: "AWS Graviton" },
+    ],
+    tech: ["Go", "Gin", "React", "MongoDB", "Docker", "RabbitMQ", "AWS"],
+    links: [
+      { label: "Live Site", href: "https://codearena-live.duckdns.org" },
+    ],
+    orbit: 42,
+    radius: 4.4,
+    hue: 0.55,
+    speed: 0.088,
+    inclination: 0.1,
+    phase: 0.2,
+  },
+  {
+    id: "aiops",
+    number: "02",
+    title: "AI Ops Copilot — Multi-Agent RAG",
+    badges: ["LangGraph", "RAG", "AWS"],
+    status: "Completed",
+    period: "Aug 2026",
+    statusTone: "green" as const,
+    tagline:
+      "Multi-agent retrieval system over operational logs and knowledge, with safety guardrails.",
+    points: [
+      "Built a multi-agent RAG system (LangGraph supervisor to knowledge agent, log analyst, SQL tool) over 220 docs and 18,000 log lines.",
+      "Tuned hybrid dense + BM25 retrieval with cross-encoder re-ranking and multi-hop to recall@k 0.979 and MRR 0.851 on a 95-case golden set.",
+      "Added deterministic guardrails — citations, claim verification, PII and prompt-injection checks — with confidence-gated human escalation.",
+      "Validated with 233 tests and a CI gate that fails the build on retrieval or safety regression; OpenTelemetry cost/latency tracing per query.",
+      "Deployed on AWS via Terraform (ECS Fargate, RDS, S3, CloudFront) as reproducible infrastructure-as-code.",
+    ],
+    metrics: [
+      { value: "0.979", label: "recall@k" },
+      { value: "0.851", label: "MRR" },
+      { value: "233", label: "Tests" },
+    ],
+    tech: ["Python", "LangGraph", "LLMs", "Terraform", "AWS", "OpenTelemetry"],
+    links: [
+      { label: "Live Demo", href: "https://d269rj5uf8ejau.cloudfront.net" },
+    ],
+    orbit: 56,
+    radius: 4.6,
+    hue: 0.72,
+    speed: 0.07,
+    inclination: -0.14,
+    phase: 1.9,
+  },
+  {
+    id: "churn",
+    number: "03",
+    title: "Customer Churn Prediction",
     badges: ["MLOps", "FastAPI", "Docker"],
     status: "In Progress",
     period: "Jan 2025 - Present",
     statusTone: "amber" as const,
     tagline:
-      "Drift-aware ML lifecycle with automated retraining, promotion, and monitoring.",
+      "Drift-aware ML lifecycle with automated retraining and live model-health monitoring.",
     points: [
-      "End-to-end churn prediction with data validation, temporal splitting, and leakage-safe training.",
-      "FastAPI serving with Pydantic validation, API key auth, rate limiting, and PII-safe logging.",
-      "PSI-based drift detection with champion-challenger promotion and lineage rollbacks.",
-      "Containerized with Docker and CI via GitHub Actions for lint, tests, and smoke runs.",
+      "Engineered features and ran temporal validation on large-scale behavioral data, benchmarked multiple Scikit-Learn models, and deployed the selected model as a live FastAPI REST API with Docker.",
+      "Built a drift-detection and automated-retraining pipeline instrumented with Prometheus/Grafana for real-time model-health monitoring.",
+      "Added Matplotlib/Seaborn analysis for deeper investigation of feature and prediction drift.",
     ],
     metrics: [
-      { value: "PSI", label: "Drift signal" },
-      { value: "CI/CD", label: "GitHub Actions" },
+      { value: "Drift", label: "Auto-retraining" },
+      { value: "Live", label: "FastAPI service" },
     ],
-    tech: ["Python", "FastAPI", "Docker", "GitHub Actions", "PSI Drift", "Pydantic"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "Docker",
+      "Scikit-Learn",
+      "Prometheus",
+      "Grafana",
+    ],
     links: [
       {
         label: "View Code",
         href: "https://github.com/Dharaneswara-Reddy/Churn_ML_System",
       },
     ],
-    orbit: 44,
+    orbit: 72,
     radius: 4.0,
     hue: 0.09,
-    speed: 0.085,
-    inclination: 0.1,
-    phase: 0.2,
+    speed: 0.056,
+    inclination: 0.19,
+    phase: 3.6,
   },
   {
     id: "recipe",
-    number: "02",
+    number: "04",
     title: "Multi-Lingual Recipe Generation",
     badges: ["RAG", "LLM", "Vector DB"],
     status: "Completed",
@@ -226,16 +297,16 @@ export const projects = [
         href: "https://github.com/Dharaneswara-Reddy/Multilingual_Recipe_Genarator",
       },
     ],
-    orbit: 62,
-    radius: 4.6,
-    hue: 0.72,
-    speed: 0.062,
-    inclination: -0.14,
-    phase: 1.9,
+    orbit: 88,
+    radius: 3.8,
+    hue: 0.45,
+    speed: 0.044,
+    inclination: -0.07,
+    phase: 5.1,
   },
   {
     id: "student",
-    number: "03",
+    number: "05",
     title: "Student Performance Prediction System",
     badges: ["ML", "Pipeline", "Deployment"],
     status: "Completed",
@@ -259,16 +330,16 @@ export const projects = [
         href: "https://github.com/Dharaneswara-Reddy/End-to-End-Student-Data-Analysis-Project",
       },
     ],
-    orbit: 80,
+    orbit: 104,
     radius: 3.6,
-    hue: 0.45,
-    speed: 0.048,
-    inclination: 0.19,
-    phase: 3.6,
+    hue: 0.3,
+    speed: 0.034,
+    inclination: 0.13,
+    phase: 2.7,
   },
   {
     id: "datalake",
-    number: "04",
+    number: "06",
     title: "Scalable E-Commerce Azure Data Lake",
     badges: ["Azure", "ETL", "Data Lake"],
     status: "Completed",
@@ -292,12 +363,12 @@ export const projects = [
         href: "https://github.com/Dharaneswara-Reddy/Design-and-Deployment-of-Big-Data-Analytics-Pipeline-on-Azure",
       },
     ],
-    orbit: 98,
+    orbit: 120,
     radius: 4.2,
-    hue: 0.55,
-    speed: 0.036,
-    inclination: -0.07,
-    phase: 5.1,
+    hue: 0.86,
+    speed: 0.028,
+    inclination: -0.16,
+    phase: 4.4,
   },
 ];
 
@@ -308,6 +379,36 @@ export type Project = (typeof projects)[number];
  * orbital station and one node on the trajectory timeline.
  */
 export const stationModules = [
+  {
+    id: "algouniversity",
+    kind: "Experience",
+    year: "2026 - Present",
+    title: "AlgoUniversity",
+    subtitle: "Software Development Co-Op Intern",
+    place: "Backed by Y Combinator · Remote",
+    points: [
+      "Joined as Co-Op Intern to build CodeArena, an online judge platform for competitive programming, from the ground up across backend and frontend.",
+      "Engineered the platform's authentication and core infrastructure using the GERM stack (Go/Gin, React, MongoDB Atlas), applying rigorous TDD to every module.",
+      "Authored functional specifications and design documents, and recorded architecture decisions in a public build-in-public series.",
+      "Shipped the auth module and core infrastructure to production quality, laying the foundation for real-time coding battles, contest management and Kubernetes-based scaling.",
+    ],
+  },
+  {
+    id: "hcpsa",
+    kind: "Publication",
+    year: "2026",
+    title: "HCPSA: Hybrid Chaotic Pattern Search",
+    subtitle: "Water Potability Prediction · IEEE Xplore",
+    place: "Hybrid Optimization Algorithm",
+    points: [
+      "Designed a two-stage hybrid metaheuristic algorithm (chaotic search plus pattern search) in Python for automated feature selection and hyperparameter tuning, addressing data quality via missing-value imputation and SMOTE.",
+      "Achieved 91.49% accuracy, outperforming all five prior published baselines (highest prior: 82%) across accuracy, precision, recall, F1 and confusion matrix.",
+    ],
+    link: {
+      label: "Read on IEEE Xplore",
+      href: "https://ieeexplore.ieee.org/abstract/document/11085203",
+    },
+  },
   {
     id: "ieee",
     kind: "Leadership",
@@ -326,10 +427,10 @@ export const stationModules = [
     kind: "Education",
     year: "2023 - 2027",
     title: "B.Tech AI & Data Science",
-    subtitle: "CGPA 8.37",
+    subtitle: "CGPA 8.31 / 10",
     place: "Amrita Vishwa Vidyapeetham, Bengaluru",
     points: [
-      "Core coursework across artificial intelligence, data science and systems.",
+      "Relevant coursework: Machine Learning, Deep Learning, NLP, Computer Vision, Algorithms, Probability & Statistics, Big Data Analytics.",
     ],
   },
   {
@@ -344,6 +445,33 @@ export const stationModules = [
 ];
 
 export type StationModule = (typeof stationModules)[number];
+
+/** Achievements and certifications, listed under the experience chapter. */
+export const achievements = [
+  {
+    id: "meta-hackathon",
+    title: "Meta PyTorch OpenEnv Hackathon — Grand Finalist",
+    detail:
+      "Advanced to the finale from 31,000+ teams at the 48-hour hackathon hosted by Scaler School of Technology with Meta, PyTorch and Hugging Face.",
+  },
+  {
+    id: "overnight-hackathon",
+    title: "Overnight Hackathon Winner",
+    detail:
+      "Built a sustainability-focused waste-reuse and green-mobility app in a 24-hour college hackathon.",
+  },
+  {
+    id: "competitive",
+    title: "Competitive Programming",
+    detail:
+      "100+ problems solved on LeetCode including active DSA practice in Java; Codeforces rating 1112.",
+  },
+  {
+    id: "certification",
+    title: "Complete Data Science, ML, Deep Learning & NLP Bootcamp",
+    detail: "Udemy certification, mentored by Krish Naik.",
+  },
+];
 
 export const contactChannels = [
   {
