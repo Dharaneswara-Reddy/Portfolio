@@ -172,7 +172,13 @@ export class SpaceStation {
 
     moduleIds.forEach((id, index) => {
       const angle = (index / moduleIds.length) * Math.PI * 2 + 0.4;
-      const height = 6 - index * 6;
+      // Spread the pods evenly along the spine (which runs y -10..10) rather
+      // than at a fixed step, so any number of milestones stays docked.
+      const span = 14;
+      const height =
+        moduleIds.length > 1
+          ? span / 2 - (index / (moduleIds.length - 1)) * span
+          : 0;
       const distance = 7.5;
 
       const pod = new THREE.Mesh(podGeometry, hullMaterial);
