@@ -1,6 +1,7 @@
 "use client";
 
-import { chapters, stationModules } from "@/lib/profile";
+import { ArrowUpRight } from "lucide-react";
+import { achievements, chapters, stationModules } from "@/lib/profile";
 import { Chapter, ChapterLabel } from "@/components/shared/Chapter";
 import { Reveal, RevealHeading } from "@/components/shared/Reveal";
 import { useJourney } from "@/components/space/JourneyProvider";
@@ -91,12 +92,41 @@ export function ExperienceSection() {
                         </li>
                       ))}
                     </ul>
+
+                    {"link" in module && module.link ? (
+                      <a
+                        href={module.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mono mt-4 inline-flex items-center gap-1.5 text-[0.62rem] uppercase tracking-[0.22em] text-sky-300/90 transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:text-sky-200"
+                      >
+                        {module.link.label}
+                        <ArrowUpRight className="size-3" />
+                      </a>
+                    ) : null}
                   </div>
                 </Reveal>
               </li>
             );
           })}
         </ol>
+
+        <Reveal delay={0.2} y={22} className="mt-16">
+          <h3 className="mono text-[0.62rem] uppercase tracking-[0.26em] text-slate-500">
+            Achievements &amp; Certifications
+          </h3>
+
+          <ul data-ui-panel className="mt-6 divide-y divide-slate-100/10 border-y border-slate-100/10">
+            {achievements.map((item) => (
+              <li key={item.id} className="py-4">
+                <p className="text-sm font-medium text-slate-100">{item.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                  {item.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </Chapter>
   );
