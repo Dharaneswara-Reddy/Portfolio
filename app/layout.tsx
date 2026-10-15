@@ -1,62 +1,68 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Providers } from "@/components/providers";
+import { profile } from "@/lib/profile";
 import { siteUrl } from "@/lib/site";
 
-
-const spaceGrotesk = Space_Grotesk({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-geist",
   display: "swap",
-  preload: true,
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
-  preload: false,
 });
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const title = `${profile.name} — ${profile.role}`;
+const description =
+  "AI & ML engineer building machine learning systems that are measured before they're trusted — RAG pipelines, MLOps and production ML. B.Tech AI & Data Science, Amrita Vishwa Vidyapeetham.";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080B12" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0E0D" },
   ],
-  colorScheme: "dark light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Venkata Dharaneswara Reddy - ML Engineer",
-    template: "%s | Venkat Portfolio",
+    default: title,
+    template: `%s — ${profile.displayName}`,
   },
-  description:
-    "ML Engineer specializing in RAG pipelines, MLOps, and production ML systems. B.Tech AI & DS at Amrita Vishwa Vidyapeetham.",
-  applicationName: "Venkat Portfolio",
+  description,
+  applicationName: profile.displayName,
   manifest: "/manifest.json",
   keywords: [
-    "Venkata Dharaneswara Reddy",
-    "Venkat Portfolio",
-    "ML Engineer",
+    profile.name,
+    profile.displayName,
+    "AI Engineer",
+    "Machine Learning Engineer",
     "RAG",
     "MLOps",
     "LLM",
-    "Python",
+    "LangGraph",
     "PyTorch",
-    "FastAPI",
+    "Python",
+    "Go",
+    "Bengaluru",
   ],
-  authors: [{ name: "Venkata Dharaneswara Reddy Palle" }],
-  creator: "Venkata Dharaneswara Reddy Palle",
-  publisher: "Venkata Dharaneswara Reddy Palle",
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
   alternates: {
     canonical: "/",
   },
@@ -69,31 +75,21 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
-    title: "Venkat Portfolio",
+    statusBarStyle: "default",
+    title: profile.displayName,
   },
   openGraph: {
-    title: "Venkata Dharaneswara Reddy - ML Engineer",
-    description:
-      "ML Engineer specializing in RAG pipelines, MLOps, and production ML systems.",
+    title,
+    description,
     url: siteUrl,
-    siteName: "Venkat Portfolio",
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Venkata Dharaneswara Reddy - ML Engineer",
-      },
-    ],
+    siteName: profile.displayName,
+    type: "profile",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venkata Dharaneswara Reddy - ML Engineer",
-    description:
-      "ML Engineer specializing in RAG pipelines, MLOps, and production ML systems.",
-    images: ["/opengraph-image"],
+    title,
+    description,
   },
 };
 
@@ -103,25 +99,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
       {/*
-        Browser extensions (Bitdefender's TrafficLight, Grammarly and similar)
-        stamp attributes onto <body> before React hydrates, which otherwise
-        reports a hydration mismatch. This silences that one element; it does
+        Browser extensions (Grammarly and similar) stamp attributes onto
+        <body> before React hydrates. This silences that one element; it does
         not hide genuine mismatches in the tree below.
       */}
-      <body
-        suppressHydrationWarning
-        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+      <body suppressHydrationWarning className="font-sans antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

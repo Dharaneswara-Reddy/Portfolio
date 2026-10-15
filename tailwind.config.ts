@@ -1,8 +1,11 @@
 import type { Config } from "tailwindcss";
-import plugin from "tailwindcss/plugin";
+
+// Colours are stored as RGB channels in app/globals.css so that opacity
+// modifiers (bg-fg/5, border-fg/15) resolve against the active theme.
+const channel = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  darkMode: ["class"],
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -11,55 +14,37 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
-        xs: "360px",
-        "3xl": "1920px",
-        "4xl": "2560px",
-        fold: { raw: "(max-width: 280px)" },
-        tv: { raw: "(min-width: 3840px)" },
-        touch: { raw: "(hover: none) and (pointer: coarse)" },
-        fine: { raw: "(hover: hover) and (pointer: fine)" },
+        xs: "400px",
       },
       colors: {
-        void: "var(--bg-void)",
-        panel: "var(--bg-panel)",
-        hairline: "var(--border-hairline)",
-        foreground: "var(--text-primary)",
-        muted: "var(--text-muted)",
-        cyanAccent: "var(--accent-cyan)",
-        indigoAccent: "var(--accent-indigo)",
-        violetAccent: "var(--accent-violet)",
+        bg: channel("bg"),
+        surface: channel("surface"),
+        fg: channel("fg"),
+        muted: channel("muted"),
+        subtle: channel("subtle"),
+        accent: {
+          DEFAULT: channel("accent"),
+          text: channel("accent-text"),
+        },
+        ok: channel("ok"),
+      },
+      borderColor: {
+        DEFAULT: "rgb(var(--fg) / 0.1)",
       },
       fontFamily: {
-        sans: ["Space Grotesk", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
       },
-      transitionDuration: {
-        400: "400ms",
+      maxWidth: {
+        page: "74rem",
       },
-      keyframes: {
-        // Expanding ring on an interactive body's screen marker.
-        "marker-ping": {
-          "0%": { transform: "scale(1)", opacity: "0.7" },
-          "70%": { transform: "scale(2.1)", opacity: "0" },
-          "100%": { transform: "scale(2.1)", opacity: "0" },
-        },
-        // Travelling highlight down the scroll-hint rule.
-        "scroll-hint": {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(300%)" },
-        },
-      },
-      animation: {
-        "marker-ping": "marker-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite",
-        "scroll-hint": "scroll-hint 2.4s ease-in-out infinite",
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
       },
     },
   },
-  plugins: [
-    plugin(({ addVariant }) => {
-      addVariant("light", ".light &");
-    }),
-  ],
 };
 
 export default config;

@@ -1,11 +1,11 @@
 {
-  "name": "Venkata Dharaneswara Reddy - ML Engineer",
-  "short_name": "Venkat Portfolio",
-  "description": "ML Engineer portfolio focused on RAG, MLOps, and LLM systems.",
+  "name": "Venkata Dharaneswara Reddy Palle — AI & ML Engineer",
+  "short_name": "Venkat Palle",
+  "description": "AI & ML engineer building machine learning systems that are measured before they are trusted.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080B12",
-  "theme_color": "#080B12",
+  "background_color": "#F7F6F2",
+  "theme_color": "#F7F6F2",
   "orientation": "any",
   "scope": "/",
   "lang": "en",
@@ -14,30 +14,36 @@
       "src": "/icons/icon-72x72.png",
       "sizes": "72x72",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
-      "name": "View Projects",
-      "short_name": "Projects",
-      "url": "/#projects",
-      "description": "Jump to project showcase"
+      "name": "Selected work",
+      "short_name": "Work",
+      "url": "/#work",
+      "description": "Projects and how they were built"
     },
     {
-      "name": "Contact Me",
+      "name": "Contact",
       "short_name": "Contact",
       "url": "/#contact",
       "description": "Get in touch"

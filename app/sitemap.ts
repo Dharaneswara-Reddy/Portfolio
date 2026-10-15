@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}/#projects`,
+      url: `${siteUrl}/#work`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
